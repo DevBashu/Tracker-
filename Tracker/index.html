@@ -28,7 +28,6 @@ body{
   background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #4facfe 75%, #00f2fe 100%);
   background-size: 400% 400%;
   animation: gradientShift 15s ease infinite;
-  position: relative;
 }
 @keyframes gradientShift {
   0% { background-position: 0% 50%; }
@@ -37,454 +36,193 @@ body{
 }
 button,input{font: inherit}
 button{cursor:pointer}
-.app{min-height:100vh;position:relative;}
-.app::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at top left, rgba(96,165,250,0.12), transparent 18%),radial-gradient(circle at bottom right, rgba(16,185,129,0.09), transparent 20%);pointer-events:none;}
+.app{min-height:100vh;}
 
-/* form base */
 .form-group{margin-bottom:1.2rem}
-.form-group label{
-  display:block;
-  margin-bottom:0.45rem;
-  color: var(--muted);
-  font-size:0.75rem;
-  font-weight:700;
-  letter-spacing:0.08em;
-  text-transform: uppercase;
-}
-.form-group input{
-  width:100%;
-  padding:1rem 1.05rem;
-  border-radius:18px;
-  border:1px solid var(--border);
-  background:#fff;
-  color: var(--text);
-  transition: border-color 0.2s, box-shadow 0.2s;
-}
-.form-group input:focus{
-  outline:none;
-  border-color: rgba(59,130,246,0.45);
-  box-shadow: 0 0 0 5px rgba(59,130,246,0.12);
-}
-.btn-primary{
-  width:100%;
-  padding:1rem 1.15rem;
-  border:none;
-  border-radius:20px;
-  background: linear-gradient(135deg, var(--brand), #1d4ed8);
-  color:#fff;
-  font-size:1rem;
-  font-weight:700;
-  letter-spacing:0.02em;
-  box-shadow: 0 18px 40px rgba(37,99,235,0.18);
-  transition: transform 0.2s, opacity 0.2s;
-}
+.form-group label{display:block;margin-bottom:0.45rem;color: var(--muted);font-size:0.75rem;font-weight:700;letter-spacing:0.08em;text-transform: uppercase;}
+.form-group input{width:100%;padding:1rem 1.05rem;border-radius:18px;border:1px solid var(--border);background:#fff;color: var(--text);transition: border-color 0.2s, box-shadow 0.2s;}
+.form-group input:focus{outline:none;border-color: rgba(59,130,246,0.45);box-shadow: 0 0 0 5px rgba(59,130,246,0.12);}
+.btn-primary{width:100%;padding:1rem 1.15rem;border:none;border-radius:20px;background: linear-gradient(135deg, var(--brand), #1d4ed8);color:#fff;font-size:1rem;font-weight:700;letter-spacing:0.02em;box-shadow: 0 18px 40px rgba(37,99,235,0.18);transition: transform 0.2s, opacity 0.2s;}
 .btn-primary:hover{opacity:0.96;transform: translateY(-1px)}
-.error-msg{
-  margin-top:0.9rem;
-  color: var(--danger);
-  font-size:0.9rem;
-  text-align:center;
-}
-.color-picker-row{
-  display:flex;
-  gap:0.75rem;
-  flex-wrap:wrap;
-  margin-top:0.6rem;
-}
-.color-option{
-  width:30px;
-  height:30px;
-  border-radius:50%;
-  border:2px solid transparent;
-  transition: transform 0.2s, border-color 0.2s;
-}
+.error-msg{margin-top:0.9rem;color: var(--danger);font-size:0.9rem;text-align:center;}
+.color-picker-row{display:flex;gap:0.75rem;flex-wrap:wrap;margin-top:0.6rem;}
+.color-option{width:30px;height:30px;border-radius:50%;border:2px solid transparent;transition: transform 0.2s, border-color 0.2s;cursor:pointer;}
 .color-option.selected{transform: scale(1.1); border-color: rgba(15, 23, 42, 0.3);}
 
-/* login */
-.login-page{
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  min-height:100vh;
-  padding:2rem;
-}
-.login-card{
-  width:100%;
-  max-width:480px;
-  padding:2.4rem;
-  background: var(--surface);
-  border-radius:32px;
-  border:1px solid rgba(148,163,184,0.2);
-  box-shadow: var(--shadow);
-}
+/* LOGIN */
+.login-page{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:1.25rem;}
+.login-card{width:100%;max-width:480px;padding:2.4rem;background: var(--surface);border-radius:32px;border:1px solid rgba(148,163,184,0.2);box-shadow: var(--shadow);}
+@media(max-width:480px){.login-card{padding:1.5rem 1.25rem;border-radius:24px;}}
 .brand-logo{text-align:center;margin-bottom:2rem}
-.brand-logo .fire{font-size:3rem;}
-.brand-logo h1{
-  font-size:2rem;
-  margin-top:0.65rem;
-  color: #0f172a;
-}
-.brand-logo p{
-  margin-top:0.65rem;
-  color: var(--muted);
-  line-height:1.75;
-}
-.tabs{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:0.75rem;
-  background:#f8fafc;
-  padding:0.35rem;
-  border-radius:20px;
-  margin-bottom:1.75rem;
-}
-.tab-btn{
-  border:none;
-  background:transparent;
-  border-radius:18px;
-  padding:1rem 0;
-  font-size:0.95rem;
-  font-weight:700;
-  color: #475569;
-}
-.tab-btn.active{
-  background:#fff;
-  color:#0f172a;
-  box-shadow: 0 14px 30px rgba(15,23,42,0.08);
-}
-.admin-link{
-  margin-top:1.2rem;
-  text-align:center;
-}
-.admin-link a{
-  color: #64748b;
-  text-decoration:none;
-  font-size:0.95rem;
-}
+.brand-logo h1{font-size:2rem;margin-top:0.65rem;color: #0f172a;}
+.brand-logo p{margin-top:0.65rem;color: var(--muted);line-height:1.75;}
+@media(max-width:480px){.brand-logo h1{font-size:1.6rem;}.brand-logo p{font-size:0.9rem;}}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;background:#f8fafc;padding:0.35rem;border-radius:20px;margin-bottom:1.75rem;}
+.tab-btn{border:none;background:transparent;border-radius:18px;padding:1rem 0;font-size:0.95rem;font-weight:700;color: #475569;}
+.tab-btn.active{background:#fff;color:#0f172a;box-shadow: 0 14px 30px rgba(15,23,42,0.08);}
+.admin-link{margin-top:1.2rem;text-align:center;}
+.admin-link a{color: #64748b;text-decoration:none;font-size:0.95rem;}
 .admin-link a:hover{color: var(--brand-dark);}
 
-/* dashboard */
-.dashboard{min-height:100vh;position:relative;}
-.dashboard::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 15% 20%, rgba(248,113,113,0.06), transparent 18%),radial-gradient(circle at 85% 70%, rgba(37,99,235,0.08), transparent 20%);pointer-events:none;}
-.top-bar{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:1rem;
-  padding:1.2rem 2rem;
-  background: linear-gradient(135deg, #1e40af, #2563eb);
-  color:#fff;
-}
-.user-info{display:flex;align-items:center;gap:1rem;}
-.avatar{
-  width:48px;
-  height:48px;
-  border-radius:50%;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-weight:800;
-  font-size:1rem;
-}
-.user-name{font-size:1rem;font-weight:700;}
-.user-email{font-size:0.9rem;color: rgba(255,255,255,0.78);}
-.top-btns{display:flex;gap:0.75rem;}
-.logout-btn{
-  padding:0.8rem 1rem;
-  border-radius:18px;
-  border:1px solid rgba(255,255,255,0.2);
-  background: rgba(255,255,255,0.14);
-  color:#fff;
-}
+/* DASHBOARD */
+.dashboard{min-height:100vh;}
+.top-bar{display:flex;justify-content:space-between;align-items:center;gap:0.75rem;padding:1rem 1.25rem;background: linear-gradient(135deg, #1e40af, #2563eb);color:#fff;flex-wrap:wrap;}
+@media(max-width:480px){.top-bar{padding:0.85rem 1rem;gap:0.5rem;}}
+.user-info{display:flex;align-items:center;gap:0.85rem;min-width:0;}
+.avatar{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:0.95rem;flex-shrink:0;}
+@media(max-width:360px){.avatar{width:36px;height:36px;font-size:0.8rem;}}
+.user-name{font-size:0.95rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:160px;}
+.user-email{font-size:0.8rem;color: rgba(255,255,255,0.78);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:160px;}
+@media(max-width:360px){.user-name{max-width:110px;}.user-email{display:none;}}
+.top-btns{display:flex;gap:0.5rem;flex-shrink:0;}
+.logout-btn{padding:0.65rem 0.85rem;border-radius:16px;border:1px solid rgba(255,255,255,0.2);background: rgba(255,255,255,0.14);color:#fff;font-size:0.85rem;font-weight:600;}
 .logout-btn:hover{background: rgba(255,255,255,0.22);}
-.month-bar{
-  margin: -12px 2rem 1.5rem;
-  padding:1rem 1.4rem;
-  border-radius:28px;
-  background:#fff;
-  border:1px solid rgba(148,163,184,0.2);
-  box-shadow:0 18px 40px rgba(15,23,42,0.08);
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-}
-.month-nav{
-  display:flex;
-  align-items:center;
-  gap:0.75rem;
-}
-.month-nav-btn{
-  padding:0.65rem 0.95rem;
-  border-radius:16px;
-  border:1px solid rgba(15,23,42,0.08);
-  background: rgba(15,23,42,0.05);
-  color:#0f172a;
-  cursor:pointer;
-  font-weight:700;
-}
+
+.month-bar{margin:0.75rem 1rem 1rem;padding:0.9rem 1.1rem;border-radius:24px;background:#fff;border:1px solid rgba(148,163,184,0.2);box-shadow:0 14px 30px rgba(15,23,42,0.08);display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;}
+@media(max-width:480px){.month-bar{flex-direction:column;align-items:stretch;gap:0.65rem;text-align:center;}}
+.month-nav{display:flex;align-items:center;gap:0.65rem;justify-content:center;}
+.month-nav-btn{padding:0.6rem 0.9rem;border-radius:14px;border:1px solid rgba(15,23,42,0.08);background: rgba(15,23,42,0.05);color:#0f172a;cursor:pointer;font-weight:700;font-size:0.9rem;}
 .month-nav-btn:hover:not(:disabled){background: rgba(37,99,235,0.08);}
 .month-nav-btn:disabled{opacity:0.4;cursor:not-allowed;}
-.month-title{font-size:1.15rem;font-weight:700;color:#0f172a;}
-.progress-badge{
-  padding:0.55rem 0.95rem;
-  border-radius:999px;
-  background: linear-gradient(135deg, #2563eb, #1d4ed8);
-  color:#fff;
-  font-size:0.85rem;
-  font-weight:700;
-}
-.main-content{
-  display:grid;
-  grid-template-columns:minmax(260px, 320px) minmax(0, 1fr) minmax(280px, 340px);
-  gap:1.5rem;
-  padding:0 2rem 2rem;
-}
-.habits-panel,
-.calendar-area,
-.analytics-panel{
-  background: var(--surface-strong);
-  border:1px solid rgba(148,163,184,0.18);
-  border-radius:28px;
-  padding:1.25rem;
-}
-.habits-panel{min-height:430px;}
-.habits-panel h3,
-.analytics-panel h3{font-size:0.85rem;font-weight:700;color: var(--muted);text-transform:uppercase;letter-spacing:0.12em;margin-bottom:1rem;}
-.habit-item{
-  display:flex;
-  align-items:center;
-  gap:0.85rem;
-  padding:0.95rem 0;
-  border-bottom:1px solid rgba(148,163,184,0.14);
-  font-size:0.95rem;
-}
+.month-title{font-size:1.05rem;font-weight:700;color:#0f172a;}
+.progress-badge{padding:0.5rem 0.9rem;border-radius:999px;background: linear-gradient(135deg, #2563eb, #1d4ed8);color:#fff;font-size:0.82rem;font-weight:700;text-align:center;}
+
+/* MAIN LAYOUT */
+.main-content{display:grid;grid-template-columns:minmax(240px,300px) minmax(0,1fr) minmax(260px,320px);gap:1.25rem;padding:0 1.25rem 1.5rem;}
+@media(max-width:1100px){.main-content{grid-template-columns:minmax(220px,280px) minmax(0,1fr);}}
+@media(max-width:800px){.main-content{grid-template-columns:1fr;}}
+@media(max-width:480px){.main-content{padding:0 0.75rem 1.25rem;gap:1rem;}}
+
+.habits-panel,.calendar-area,.analytics-panel{background: var(--surface-strong);border:1px solid rgba(148,163,184,0.18);border-radius:24px;padding:1.15rem;}
+@media(max-width:480px){.habits-panel,.calendar-area,.analytics-panel{border-radius:18px;padding:1rem;}}
+.habits-panel{min-height:auto;}
+.habits-panel h3,.analytics-panel h3{font-size:0.78rem;font-weight:700;color: var(--muted);text-transform:uppercase;letter-spacing:0.12em;margin-bottom:0.9rem;}
+.habit-item{display:flex;align-items:center;gap:0.8rem;padding:0.85rem 0;border-bottom:1px solid rgba(148,163,184,0.14);font-size:0.9rem;}
 .habit-item:last-child{border-bottom:none;}
-.habit-num{width:18px;color:#94a3b8;font-size:0.85rem;text-align:center;}
+.habit-num{width:16px;color:#94a3b8;font-size:0.8rem;text-align:center;flex-shrink:0;}
 .habit-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
-.add-habit-btn{
-  width:100%;
-  margin-top:1.1rem;
-  padding:0.95rem;
-  border:1px dashed rgba(37,99,235,0.55);
-  background: rgba(37,99,235,0.08);
-  color:#1d4ed8;
-  border-radius:18px;
-  font-weight:700;
-}
+.add-habit-btn{width:100%;margin-top:1rem;padding:0.9rem;border:1px dashed rgba(37,99,235,0.55);background: rgba(37,99,235,0.08);color:#1d4ed8;border-radius:16px;font-weight:700;font-size:0.9rem;}
 .add-habit-btn:hover{background: rgba(37,99,235,0.14);}
-.delete-habit-btn{margin-left:auto;background:none;border:none;color:#94a3b8;cursor:pointer;font-size:0.85rem;padding:0.2rem 0.4rem;}
+.delete-habit-btn{margin-left:auto;background:none;border:none;color:#94a3b8;cursor:pointer;font-size:0.8rem;padding:0.3rem 0.5rem;flex-shrink:0;}
 .delete-habit-btn:hover{color: var(--danger);}
-.calendar-area{overflow-x:auto;overflow-y:visible;}
+
+/* CALENDAR */
+.calendar-area{overflow-x:auto;-webkit-overflow-scrolling:touch;}
 .calendar-area > div{min-width:min-content;}
-.cal-header,
-.cal-row{display:flex;gap:0.55rem;}
-.cal-day-label{width:26px;min-width:26px;text-align:center;font-size:0.72rem;color:#94a3b8;font-weight:700;flex-shrink:0;}
-.cal-row{flex-wrap:nowrap;margin-bottom:0.65rem;min-width:min-content;}
-.cal-cell{
-  width:26px;
-  min-width:26px;
-  height:26px;
-  border-radius:10px;
-  border:1px solid rgba(148,163,184,0.2);
-  background:#f8fafc;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-size:0.85rem;
-  font-weight:700;
-  color:#fff;
-  transition: transform 0.15s ease, background-color 0.15s ease;
-  cursor:pointer;
-  flex-shrink:0;
-  position:relative;
-  z-index:1;
-}
+.cal-header,.cal-row{display:flex;gap:0.45rem;}
+.cal-day-label{width:24px;min-width:24px;text-align:center;font-size:0.68rem;color:#94a3b8;font-weight:700;flex-shrink:0;}
+.cal-row{flex-wrap:nowrap;margin-bottom:0.55rem;min-width:min-content;}
+.cal-cell{width:24px;min-width:24px;height:24px;border-radius:8px;border:1px solid rgba(148,163,184,0.2);background:#f8fafc;display:flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:700;color:#fff;transition: transform 0.15s ease;cursor:pointer;flex-shrink:0;position:relative;z-index:1;}
 .cal-cell.done{border-color:transparent;}
 .cal-cell:hover{transform: translateY(-2px);}
-.analytics-panel{min-height:430px;display:flex;flex-direction:column;}
-.stat-row{padding:0.85rem 0;border-bottom:1px solid rgba(148,163,184,0.14);}
-.stat-row:last-child{border-bottom:none;}
-.stat-top{display:flex;justify-content:space-between;gap:1rem;font-size:0.95rem;}
-.stat-name{color:#475569;max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
-.stat-pct{font-weight:700;color:#0f172a;}
-.pct-bar-bg{height:6px;background:#e2e8f0;border-radius:999px;margin-top:0.65rem;}
-.pct-bar-fill{height:100%;border-radius:999px;}
-.top-habits-section{margin-top:1.3rem;}
-.top-habits-section h3{margin-bottom:0.9rem;}
-.top-habit-row{display:flex;justify-content:space-between;gap:1rem;padding:0.85rem 0;border-bottom:1px solid rgba(148,163,184,0.14);font-size:0.95rem;color:#334155;}
-.top-habit-row:last-child{border-bottom:none;}
-.summary-footer{
-  margin:0 2rem 2rem;
-  padding:1.3rem 1.5rem;
-  border-radius:28px;
-  background:#fff;
-  border:1px solid rgba(148,163,184,0.18);
-  display:flex;
-  gap:1.5rem;
-  justify-content:space-between;
-  align-items:center;
-  box-shadow:0 18px 40px rgba(15,23,42,0.08);
-}
-.summary-text strong{display:block;font-size:1.15rem;color:#0f172a;}
-.summary-text span{color:#64748b;font-size:0.85rem;}
 
-/* admin */
+/* ANALYTICS */
+.analytics-panel{min-height:auto;}
+
+/* On medium screens, analytics goes full width below calendar */
+@media(max-width:1100px){
+  .analytics-panel{grid-column:1/-1;}
+}
+@media(max-width:800px){
+  .analytics-panel{grid-column:1;}
+}
+
+.stat-row{padding:0.8rem 0;border-bottom:1px solid rgba(148,163,184,0.14);}
+.stat-row:last-child{border-bottom:none;}
+.stat-top{display:flex;justify-content:space-between;gap:1rem;font-size:0.9rem;}
+.stat-name{color:#475569;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.stat-pct{font-weight:700;color:#0f172a;flex-shrink:0;}
+.pct-bar-bg{height:6px;background:#e2e8f0;border-radius:999px;margin-top:0.6rem;}
+.pct-bar-fill{height:100%;border-radius:999px;}
+.top-habits-section{margin-top:1.2rem;}
+.top-habit-row{display:flex;justify-content:space-between;gap:1rem;padding:0.75rem 0;border-bottom:1px solid rgba(148,163,184,0.14);font-size:0.9rem;color:#334155;}
+.top-habit-row:last-child{border-bottom:none;}
+
+/* SUMMARY FOOTER */
+.summary-footer{margin:0 1.25rem 1.5rem;padding:1.1rem 1.25rem;border-radius:24px;background:#fff;border:1px solid rgba(148,163,184,0.18);display:flex;gap:1rem;justify-content:space-between;align-items:center;box-shadow:0 14px 30px rgba(15,23,42,0.08);flex-wrap:wrap;}
+@media(max-width:480px){.summary-footer{margin:0 0.75rem 1.25rem;padding:1rem;gap:0.85rem;border-radius:18px;}}
+@media(max-width:360px){.summary-footer{flex-direction:column;align-items:center;text-align:center;gap:0.65rem;}}
+.summary-text strong{display:block;font-size:1.1rem;color:#0f172a;}
+.summary-text span{color:#64748b;font-size:0.8rem;}
+
+/* ADMIN */
 .admin-page{min-height:100vh;background:#0f172a;}
-.admin-topbar{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:1rem;
-  padding:1.2rem 2rem;
-  background: rgba(15,23,42,0.95);
-  border-bottom:1px solid rgba(71,85,105,0.15);
-}
-.admin-topbar h1{color:#f8fafc;font-size:1.15rem;font-weight:700;}
-.admin-badge{background:#f97316;color:#fff;padding:0.35rem 0.95rem;border-radius:999px;font-size:0.72rem;font-weight:700;}
-.admin-back{
-  border:1px solid rgba(148,163,184,0.24);
-  background: rgba(255,255,255,0.05);
-  color:#cbd5e1;
-  padding:0.75rem 1.1rem;
-  border-radius:18px;
-}
+.admin-topbar{display:flex;justify-content:space-between;align-items:center;gap:0.75rem;padding:1rem 1.25rem;background: rgba(15,23,42,0.95);border-bottom:1px solid rgba(71,85,105,0.15);flex-wrap:wrap;}
+@media(max-width:480px){.admin-topbar{padding:0.85rem 1rem;}}
+.admin-topbar h1{color:#f8fafc;font-size:1rem;font-weight:700;}
+.admin-badge{background:#f97316;color:#fff;padding:0.3rem 0.8rem;border-radius:999px;font-size:0.68rem;font-weight:700;margin-left:0.5rem;}
+.admin-back{border:1px solid rgba(148,163,184,0.24);background: rgba(255,255,255,0.05);color:#cbd5e1;padding:0.65rem 1rem;border-radius:16px;font-size:0.85rem;}
 .admin-back:hover{color:#fff;}
-.admin-content{padding:2rem;}
-.admin-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1.25rem;margin-bottom:1.75rem;}
-.admin-stat-card{
-  background: rgba(15,23,42,0.95);
-  border:1px solid rgba(71,85,105,0.22);
-  border-radius:24px;
-  padding:1.3rem;
-}
-.admin-stat-card .label{color:#94a3b8;font-size:0.85rem;margin-bottom:0.5rem;}
-.admin-stat-card .value{color:#60a5fa;font-size:2rem;font-weight:800;}
-.admin-table-wrapper{
-  margin-bottom:1.5rem;
-  border-radius:24px;
-  overflow:hidden;
-  background: rgba(15,23,42,0.95);
-  border:1px solid rgba(71,85,105,0.2);
-}
-.admin-table-header{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:1rem;
-  padding:1.2rem 1.4rem;
-  border-bottom:1px solid rgba(71,85,105,0.16);
-}
-.admin-table-header h2{color:#fff;font-size:1rem;font-weight:700;}
-.search-input{
-  width:240px;
-  padding:0.75rem 1rem;
-  border-radius:18px;
-  border:1px solid #334155;
-  background:#111827;
-  color:#e2e8f0;
-}
+.admin-content{padding:1.25rem;}
+@media(max-width:480px){.admin-content{padding:0.85rem 0.75rem;}}
+.admin-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin-bottom:1.5rem;}
+.admin-stat-card{background: rgba(15,23,42,0.95);border:1px solid rgba(71,85,105,0.22);border-radius:20px;padding:1.1rem;}
+.admin-stat-card .label{color:#94a3b8;font-size:0.82rem;margin-bottom:0.45rem;}
+.admin-stat-card .value{color:#60a5fa;font-size:1.85rem;font-weight:800;}
+.admin-table-wrapper{margin-bottom:1.25rem;border-radius:20px;overflow:hidden;background: rgba(15,23,42,0.95);border:1px solid rgba(71,85,105,0.2);}
+.admin-table-header{display:flex;justify-content:space-between;align-items:center;gap:0.75rem;padding:1rem 1.25rem;border-bottom:1px solid rgba(71,85,105,0.16);flex-wrap:wrap;}
+.admin-table-header h2{color:#fff;font-size:0.95rem;font-weight:700;}
+.search-input{width:220px;padding:0.65rem 0.9rem;border-radius:16px;border:1px solid #334155;background:#111827;color:#e2e8f0;font-size:0.9rem;}
+@media(max-width:480px){.search-input{width:100%;}}
 .search-input::placeholder{color:#64748b;}
-.admin-table{width:100%;border-collapse:collapse;}
-.admin-table th{
-  padding:1rem 1.4rem;
-  font-size:0.75rem;
-  font-weight:700;
-  color:#94a3b8;
-  text-transform:uppercase;
-  letter-spacing:0.08em;
-  border-bottom:1px solid rgba(71,85,105,0.16);
-}
-.admin-table td{
-  padding:1rem 1.4rem;
-  font-size:0.9rem;
-  color:#e2e8f0;
-  border-bottom:1px solid rgba(71,85,105,0.12);
-}
+.admin-table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+.admin-table{width:100%;border-collapse:collapse;min-width:560px;}
+.admin-table th{padding:0.9rem 1.1rem;font-size:0.72rem;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:0.08em;border-bottom:1px solid rgba(71,85,105,0.16);}
+.admin-table td{padding:0.9rem 1.1rem;font-size:0.88rem;color:#e2e8f0;border-bottom:1px solid rgba(71,85,105,0.12);}
 .admin-table tr:hover td{background: rgba(255,255,255,0.04);}
-.user-avatar-sm{width:30px;height:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:0.78rem;margin-right:0.75rem;vertical-align:middle;}
-.login-time{color:#94a3b8;font-size:0.85rem;}
-.habit-count-badge{background:#1e293b;color:#60a5fa;padding:0.35rem 0.85rem;border-radius:999px;font-size:0.85rem;font-weight:700;}
-.pct-pill{padding:0.35rem 0.9rem;border-radius:999px;font-size:0.85rem;font-weight:700;}
+.user-avatar-sm{width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:0.72rem;margin-right:0.6rem;vertical-align:middle;flex-shrink:0;}
+.habit-count-badge{background:#1e293b;color:#60a5fa;padding:0.3rem 0.75rem;border-radius:999px;font-size:0.82rem;font-weight:700;}
+.pct-pill{padding:0.3rem 0.8rem;border-radius:999px;font-size:0.82rem;font-weight:700;}
 .pct-high{background:#0f5132;color:#a7f3d0;}
 .pct-mid{background:#78350f;color:#fde68a;}
 .pct-low{background:#7f1d1d;color:#fecaca;}
-.no-users{text-align:center;padding:3rem;color:#94a3b8;}
-.admin-login-page{
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  min-height:100vh;
-  padding:2rem;
-  background:#0b1120;
-}
-.admin-login-card{
-  width:100%;
-  max-width:400px;
-  padding:2rem;
-  border-radius:28px;
-  background: rgba(15,23,42,0.96);
-  border:1px solid rgba(71,85,105,0.24);
-}
-.admin-login-card h2{margin-bottom:1.5rem;color:#fff;font-size:1.25rem;text-align:center;}
+.no-users{text-align:center;padding:2.5rem;color:#94a3b8;}
+.admin-login-page{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:1.25rem;background:#0b1120;}
+.admin-login-card{width:100%;max-width:400px;padding:2rem 1.75rem;border-radius:24px;background: rgba(15,23,42,0.96);border:1px solid rgba(71,85,105,0.24);}
+.admin-login-card h2{margin-bottom:1.5rem;color:#fff;font-size:1.2rem;text-align:center;}
 .admin-login-card .form-group label{color:#94a3b8;}
 .admin-login-card .form-group input{background:#111827;border-color:#334155;color:#e2e8f0;}
 .admin-login-card .form-group input:focus{border-color:#60a5fa;}
 .admin-login-card .btn-primary{background: linear-gradient(135deg, #ef4444, #b91c1c);}
-.delete-user-btn{background:#111827;color:#fca5a5;border:1px solid #4b1120;padding:0.5rem 0.85rem;border-radius:14px;font-size:0.82rem;}
+.delete-user-btn{background:#111827;color:#fca5a5;border:1px solid #4b1120;padding:0.45rem 0.8rem;border-radius:12px;font-size:0.8rem;}
 .delete-user-btn:hover{background:#1f2937;}
 
-/* modal */
-.modal-overlay{position:fixed;inset:0;background:rgba(15,23,42,0.55);display:flex;align-items:center;justify-content:center;z-index:100;}
-.modal{
-  width:min(92vw,380px);
-  padding:1.6rem;
-  border-radius:26px;
-  background:#fff;
-  box-shadow:0 28px 80px rgba(15,23,42,0.18);
-  border:1px solid rgba(148,163,184,0.18);
-}
-.modal h3{font-size:1.1rem;font-weight:800;color:#0f172a;margin-bottom:1rem;}
-.modal input{width:100%;padding:1rem 1rem;border-radius:18px;border:1px solid var(--border);font-size:0.95rem;color:var(--text);margin-bottom:0.9rem;}
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(15,23,42,0.55);display:flex;align-items:center;justify-content:center;z-index:100;padding:1rem;}
+.modal{width:min(92vw,380px);padding:1.5rem;border-radius:24px;background:#fff;box-shadow:0 28px 80px rgba(15,23,42,0.18);border:1px solid rgba(148,163,184,0.18);}
+.modal h3{font-size:1.05rem;font-weight:800;color:#0f172a;margin-bottom:0.9rem;}
+.modal input{width:100%;padding:0.9rem 1rem;border-radius:16px;border:1px solid var(--border);font-size:0.95rem;color:var(--text);margin-bottom:0.85rem;}
 .modal input:focus{border-color: rgba(59,130,246,0.45);box-shadow:0 0 0 5px rgba(59,130,246,0.12);outline:none;}
-.modal-btns{display:flex;gap:0.9rem;margin-top:1rem;}
-.btn-cancel{flex:1;padding:0.95rem;border-radius:18px;border:none;background:#f1f5f9;color:#475569;font-weight:700;}
-.btn-add{flex:1;padding:0.95rem;border-radius:18px;border:none;background:var(--brand-dark);color:#fff;font-weight:700;}
+.modal-btns{display:flex;gap:0.85rem;margin-top:0.9rem;}
+.btn-cancel{flex:1;padding:0.9rem;border-radius:16px;border:none;background:#f1f5f9;color:#475569;font-weight:700;}
+.btn-add{flex:1;padding:0.9rem;border-radius:16px;border:none;background:var(--brand-dark);color:#fff;font-weight:700;}
 </style>
 </head>
 <body>
 <div class="app" id="app"></div>
 <script>
-/* ===== CONFIG ===== */
 const ADMIN_PASS = 'bashu123';
-const ADMIN_EMAIL_HINT = 'basit.khan.tareen';
-
 const COLORS=['#2563eb','#f97316','#16a34a','#f59e0b','#7c3aed','#0ea5e9','#db2777','#10b981'];
 const DEFAULT_HABITS=['Prayer','Coding / Work','Learning','Wake up at 5 AM','Budget Building'];
 const HABIT_COLORS=['#2563eb','#f97316','#16a34a','#f59e0b','#7c3aed'];
-
 const TODAY=new Date();
 const CUR_MONTH=TODAY.getMonth();
 const CUR_YEAR=TODAY.getFullYear();
-const VIEW_MIN_YEAR=2024;
-const VIEW_MIN_MONTH=0;
-const VIEW_MAX_YEAR=2027;
-const VIEW_MAX_MONTH=0;
+const VIEW_MIN_YEAR=2024,VIEW_MIN_MONTH=0,VIEW_MAX_YEAR=2027,VIEW_MAX_MONTH=0;
 const MONTH_NAMES=['January','February','March','April','May','June','July','August','September','October','November','December'];
 
-function getDaysInMonth(year, month){return new Date(year, month+1, 0).getDate();}
-function formatDateKey(year, month, day){return `${year}-${month+1}-${day}`;}
-function getMonthLabel(year, month){return `${MONTH_NAMES[month]} ${year}`;}
-function isViewAtMin(){return S.viewYear===VIEW_MIN_YEAR && S.viewMonth===VIEW_MIN_MONTH;}
-function isViewAtMax(){return S.viewYear===VIEW_MAX_YEAR && S.viewMonth===VIEW_MAX_MONTH;}
+function getDaysInMonth(y,m){return new Date(y,m+1,0).getDate();}
+function formatDateKey(y,m,d){return `${y}-${m+1}-${d}`;}
+function getMonthLabel(y,m){return `${MONTH_NAMES[m]} ${y}`;}
+function isViewAtMin(){return S.viewYear===VIEW_MIN_YEAR&&S.viewMonth===VIEW_MIN_MONTH;}
+function isViewAtMax(){return S.viewYear===VIEW_MAX_YEAR&&S.viewMonth===VIEW_MAX_MONTH;}
 function changeViewMonth(delta){
-  let month=S.viewMonth + delta;
-  let year=S.viewYear;
-  if(month<0){month=11;year--;}
-  else if(month>11){month=0;year++;}
-  if(year < VIEW_MIN_YEAR || year > VIEW_MAX_YEAR) return;
-  if(year===VIEW_MIN_YEAR && month < VIEW_MIN_MONTH) return;
-  if(year===VIEW_MAX_YEAR && month > VIEW_MAX_MONTH) return;
-  S.viewMonth=month;S.viewYear=year;render();
+  let m=S.viewMonth+delta,y=S.viewYear;
+  if(m<0){m=11;y--;}else if(m>11){m=0;y++;}
+  if(y<VIEW_MIN_YEAR||y>VIEW_MAX_YEAR)return;
+  if(y===VIEW_MIN_YEAR&&m<VIEW_MIN_MONTH)return;
+  if(y===VIEW_MAX_YEAR&&m>VIEW_MAX_MONTH)return;
+  S.viewMonth=m;S.viewYear=y;render();
 }
 function getDB(){try{const d=localStorage.getItem('htdb');return d?JSON.parse(d):{users:{},logins:[]}}catch(e){return{users:{},logins:[]}}}
 function saveDB(db){localStorage.setItem('htdb',JSON.stringify(db))}
@@ -501,15 +239,13 @@ function logLogin(name,email){
   saveDB(db);
 }
 let S={
-  view:'login', tab:'login',
-  user:null,
+  view:'login',tab:'login',user:null,
   loginEmail:'',loginPass:'',
   regName:'',regEmail:'',regPass:'',regColor:'#2563eb',
   addHabitName:'',addHabitColor:'#2563eb',
-  viewMonth: CUR_MONTH,
-  viewYear: CUR_YEAR,
-  showModal:false, error:'',
-  adminAuth:false, adminPass:'', adminError:'', adminSearch:''
+  viewMonth:CUR_MONTH,viewYear:CUR_YEAR,
+  showModal:false,error:'',
+  adminAuth:false,adminPass:'',adminError:'',adminSearch:''
 };
 function init(){
   const sess=getSession();
@@ -550,9 +286,9 @@ function renderLogin(){
   </div></div>`;
 }
 function renderDashboard(){
-  const u=S.user, habits=u.habits||[], logs=u.logs||{};
+  const u=S.user,habits=u.habits||[],logs=u.logs||{};
   const daysInMonth=getDaysInMonth(S.viewYear,S.viewMonth);
-  let done=0, total=habits.length*daysInMonth;
+  let done=0,total=habits.length*daysInMonth;
   habits.forEach((h,i)=>{for(let d=1;d<=daysInMonth;d++){const k=formatDateKey(S.viewYear,S.viewMonth,d);if(logs[k]&&logs[k][i])done++;}});
   const pct=total>0?Math.round(done/total*100):0;
   const ini=u.name.split(' ').map(n=>n[0]).join('').substring(0,2).toUpperCase();
@@ -564,17 +300,17 @@ function renderDashboard(){
         <div><div class="user-name">${u.name}</div><div class="user-email">${u.email}</div></div>
       </div>
       <div class="top-btns">
-        <button class="logout-btn" onclick="S.view='admin';S.adminAuth=false;render()" style="opacity:0.5">Admin</button>
+        <button class="logout-btn" onclick="S.view='admin';S.adminAuth=false;render()" style="opacity:0.55">Admin</button>
         <button class="logout-btn" onclick="doLogout()">Logout</button>
       </div>
     </div>
     <div class="month-bar">
       <div class="month-nav">
-        <button class="month-nav-btn" onclick="changeViewMonth(-1)" ${isViewAtMin()?'disabled':''}>Previous</button>
+        <button class="month-nav-btn" onclick="changeViewMonth(-1)" ${isViewAtMin()?'disabled':''}>&#8592; Prev</button>
         <div class="month-title">${getMonthLabel(S.viewYear,S.viewMonth)}</div>
-        <button class="month-nav-btn" onclick="changeViewMonth(1)" ${isViewAtMax()?'disabled':''}>Next</button>
+        <button class="month-nav-btn" onclick="changeViewMonth(1)" ${isViewAtMax()?'disabled':''}>Next &#8594;</button>
       </div>
-      <div class="progress-badge">${pct}% · ${done}/${total}</div>
+      <div class="progress-badge">${pct}% &middot; ${done}/${total}</div>
     </div>
     <div class="main-content">
       <div class="habits-panel">
@@ -582,18 +318,20 @@ function renderDashboard(){
         ${habits.map((h,i)=>`<div class="habit-item">
           <span class="habit-num">${i+1}</span>
           <div class="habit-dot" style="background:${h.color}"></div>
-          <span style="flex:1">${h.name}</span>
-          <button class="delete-habit-btn" onclick="delHabit(${i})" title="Delete">Delete</button>
+          <span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${h.name}</span>
+          <button class="delete-habit-btn" onclick="delHabit(${i})">Del</button>
         </div>`).join('')}
-        <button class="add-habit-btn" onclick="openModal()">Add habit</button>
+        <button class="add-habit-btn" onclick="openModal()">+ Add habit</button>
       </div>
       <div class="calendar-area">
-        <div class="cal-header">${Array.from({length:daysInMonth},(_,i)=>`<div class="cal-day-label">${i+1}</div>`).join('')}</div>
-        ${habits.map((h,hi)=>`<div class="cal-row">${Array.from({length:daysInMonth},(_,di)=>{
-          const d=di+1,k=formatDateKey(S.viewYear,S.viewMonth,d);
-          const isDone=logs[k]&&logs[k][hi];
-          return `<div class="cal-cell${isDone?' done':''}" style="${isDone?'background:'+h.color:''}" title="${h.name} - ${d}" data-habit="${hi}" data-day="${d}" onclick="tog(this.dataset.habit,this.dataset.day)">${isDone?'✓':''}</div>`;
-        }).join('')}</div>`).join('')}
+        <div>
+          <div class="cal-header" style="margin-bottom:0.45rem">${Array.from({length:daysInMonth},(_,i)=>`<div class="cal-day-label">${i+1}</div>`).join('')}</div>
+          ${habits.map((h,hi)=>`<div class="cal-row">${Array.from({length:daysInMonth},(_,di)=>{
+            const d=di+1,k=formatDateKey(S.viewYear,S.viewMonth,d);
+            const isDone=logs[k]&&logs[k][hi];
+            return `<div class="cal-cell${isDone?' done':''}" style="${isDone?'background:'+h.color:''}" title="${h.name} - ${d}" data-habit="${hi}" data-day="${d}" onclick="tog(this.dataset.habit,this.dataset.day)">${isDone?'&#10003;':''}</div>`;
+          }).join('')}</div>`).join('')}
+        </div>
       </div>
       <div class="analytics-panel">
         <h3>Analytics</h3>
@@ -603,12 +341,12 @@ function renderDashboard(){
           return `<div class="stat-row"><div class="stat-top"><span class="stat-name">${h.name}</span><span class="stat-pct">${p}%</span></div><div class="pct-bar-bg"><div class="pct-bar-fill" style="width:${p}%;background:${h.color}"></div></div></div>`;
         }).join('')}
         <div class="top-habits-section"><h3 style="margin-top:0.8rem;margin-bottom:0.5rem">Top Habits</h3>
-          ${[...habits].map((h,hi)=>{let c=0;for(let d=1;d<=daysInMonth;d++){const k=formatDateKey(S.viewYear,S.viewMonth,d);if(logs[k]&&logs[k][hi])c++;}return{name:h.name,color:h.color,pct:daysInMonth>0?Math.round(c/daysInMonth*100):0};}).sort((a,b)=>b.pct-a.pct).slice(0,5).map(h=>`<div class="top-habit-row"><span class="top-habit-name" style="color:${h.color}">${h.name}</span><span style="font-weight:700;color:${h.color}">${h.pct}%</span></div>`).join('')}
+          ${[...habits].map((h,hi)=>{let c=0;for(let d=1;d<=daysInMonth;d++){const k=formatDateKey(S.viewYear,S.viewMonth,d);if(logs[k]&&logs[k][hi])c++;}return{name:h.name,color:h.color,pct:daysInMonth>0?Math.round(c/daysInMonth*100):0};}).sort((a,b)=>b.pct-a.pct).slice(0,5).map(h=>`<div class="top-habit-row"><span style="color:${h.color};overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:70%">${h.name}</span><span style="font-weight:700;color:${h.color};flex-shrink:0">${h.pct}%</span></div>`).join('')}
         </div>
       </div>
     </div>
     <div class="summary-footer">
-      <canvas id="donutC" width="60" height="60"></canvas>
+      <canvas id="donutC" width="56" height="56"></canvas>
       <div class="summary-text"><strong>${pct}%</strong><span>Overall Progress</span></div>
       <div class="summary-text"><strong>${done}</strong><span>Completions</span></div>
       <div class="summary-text"><strong>${habits.length}</strong><span>Active Habits</span></div>
@@ -617,8 +355,8 @@ function renderDashboard(){
   ${S.showModal?`<div class="modal-overlay" onclick="if(event.target===this)closeModal()"><div class="modal">
     <h3>Add new habit</h3>
     <input type="text" value="${S.addHabitName}" placeholder="Enter habit name" oninput="S.addHabitName=this.value" onkeydown="if(event.key==='Enter')addHabit()">
-    <div class="form-group"><label style="font-size:0.76rem;color:#475569">Color</label>
-      <div class="color-picker-row" style="margin-top:0.85rem">${COLORS.map(c=>`<div class="color-option ${S.addHabitColor===c?'selected':''}" style="background:${c}" onclick="S.addHabitColor='${c}';document.querySelectorAll('.modal .color-option').forEach(x=>x.classList.remove('selected'));this.classList.add('selected')"></div>`).join('')}</div>
+    <div class="form-group"><label style="font-size:0.74rem;color:#475569">Color</label>
+      <div class="color-picker-row" style="margin-top:0.8rem">${COLORS.map(c=>`<div class="color-option ${S.addHabitColor===c?'selected':''}" style="background:${c}" onclick="S.addHabitColor='${c}';document.querySelectorAll('.modal .color-option').forEach(x=>x.classList.remove('selected'));this.classList.add('selected')"></div>`).join('')}</div>
     </div>
     <div class="modal-btns"><button class="btn-cancel" onclick="closeModal()">Cancel</button><button class="btn-add" onclick="addHabit()">Add Habit</button></div>
   </div></div>`:''}`;
@@ -630,16 +368,14 @@ function renderAdmin(){
       <div class="form-group"><label>Admin Password</label><input type="password" value="${S.adminPass}" placeholder="••••••••" oninput="S.adminPass=this.value" onkeydown="if(event.key==='Enter')adminLogin()"></div>
       ${S.adminError?`<div class="error-msg">${S.adminError}</div>`:''}
       <button class="btn-primary" onclick="adminLogin()">Sign in</button>
-      <div style="text-align:center;margin-top:1rem"><a href="#" onclick="S.view='login';render()" style="color:#444;font-size:0.8rem;text-decoration:none">Back</a></div>
+      <div style="text-align:center;margin-top:1rem"><a href="#" onclick="S.view='login';render()" style="color:#94a3b8;font-size:0.85rem;text-decoration:none">Back to app</a></div>
     </div></div>`;
   }
-
   const db=getDB();
   const users=Object.values(db.users||{});
   const logins=db.logins||[];
   const q=S.adminSearch.toLowerCase();
   const filtered=users.filter(u=>!q||u.name.toLowerCase().includes(q)||u.email.toLowerCase().includes(q));
-
   return `<div class="admin-page">
     <div class="admin-topbar">
       <div style="display:flex;align-items:center">
@@ -653,49 +389,42 @@ function renderAdmin(){
     <div class="admin-content">
       <div class="admin-stats">
         <div class="admin-stat-card"><div class="label">Total Users</div><div class="value">${users.length}</div></div>
-        <div class="admin-stat-card"><div class="label">Total Logins (recorded)</div><div class="value">${logins.length}</div></div>
+        <div class="admin-stat-card"><div class="label">Total Logins</div><div class="value">${logins.length}</div></div>
         <div class="admin-stat-card"><div class="label">Active this month</div><div class="value" style="color:#2ecc71">${users.filter(u=>{const logs=u.logs||{};return Object.keys(logs).some(k=>k.startsWith(CUR_YEAR+'-'+(CUR_MONTH+1)));}).length}</div></div>
       </div>
-
-      <div class="admin-table-wrapper" style="margin-bottom:1.5rem">
+      <div class="admin-table-wrapper" style="margin-bottom:1.25rem">
         <div class="admin-table-header">
           <h2>Registered Users</h2>
           <input class="search-input" type="text" placeholder="Search users..." value="${S.adminSearch}" oninput="S.adminSearch=this.value;render()">
         </div>
         ${filtered.length===0?`<div class="no-users">No users found</div>`:`
+        <div class="admin-table-scroll">
         <table class="admin-table">
-          <thead><tr>
-            <th>User</th><th>Email</th><th>Habits</th><th>Progress</th><th>Action</th>
-          </tr></thead>
+          <thead><tr><th>User</th><th>Email</th><th>Habits</th><th>Progress</th><th>Action</th></tr></thead>
           <tbody>
             ${filtered.map(u=>{
               const habits=u.habits||[],logs=u.logs||{};
-              const daysInMonth = getDaysInMonth(CUR_YEAR, CUR_MONTH);
-              let done = 0, total = habits.length * daysInMonth;
-              habits.forEach((h,i)=>{
-  for(let d=1; d<=daysInMonth; d++){
-    const k = `${CUR_YEAR}-${CUR_MONTH+1}-${d}`;
-    if(logs[k] && logs[k][i]) done++;
-  }
-            });
+              const dim=getDaysInMonth(CUR_YEAR,CUR_MONTH);
+              let done=0,total=habits.length*dim;
+              habits.forEach((h,i)=>{for(let d=1;d<=dim;d++){const k=`${CUR_YEAR}-${CUR_MONTH+1}-${d}`;if(logs[k]&&logs[k][i])done++;}});
               const pct=total>0?Math.round(done/total*100):0;
               const ini=u.name.split(' ').map(n=>n[0]).join('').substring(0,2).toUpperCase();
               const cls=pct>=70?'pct-high':pct>=40?'pct-mid':'pct-low';
               return `<tr>
                 <td><div class="user-avatar-sm" style="background:${u.color||'#3498db'}">${ini}</div>${u.name}</td>
                 <td style="color:#888">${u.email}</td>
-                <td><span class="habit-count-badge">${habits.length} habits</span></td>
+                <td><span class="habit-count-badge">${habits.length}</span></td>
                 <td><span class="pct-pill ${cls}">${pct}%</span></td>
                 <td><button class="delete-user-btn" onclick="adminDelUser('${u.email}')">Delete</button></td>
               </tr>`;
             }).join('')}
           </tbody>
-        </table>`}
+        </table></div>`}
       </div>
-
       <div class="admin-table-wrapper">
         <div class="admin-table-header"><h2>Login History (Last 50)</h2></div>
         ${logins.length===0?`<div class="no-users">No logins recorded yet</div>`:`
+        <div class="admin-table-scroll">
         <table class="admin-table">
           <thead><tr><th>User</th><th>Email</th><th>Login Time</th></tr></thead>
           <tbody>
@@ -707,34 +436,29 @@ function renderAdmin(){
               return `<tr>
                 <td><div class="user-avatar-sm" style="background:${u?u.color:'#555'}">${ini}</div>${l.name}</td>
                 <td style="color:#888">${l.email}</td>
-                <td class="login-time">${timeStr}</td>
+                <td style="color:#94a3b8;font-size:0.82rem">${timeStr}</td>
               </tr>`;
             }).join('')}
           </tbody>
-        </table>`}
+        </table></div>`}
       </div>
     </div>
   </div>`;
 }
-
-/* ===== DONUT CHART ===== */
 function drawDonut(canvas){
   const u=S.user,habits=u.habits||[],logs=u.logs||{};
-  const daysInMonth=getDaysInMonth(S.viewYear,S.viewMonth);
-  let done=0,total=habits.length*daysInMonth;
-  habits.forEach((h,i)=>{for(let d=1;d<=daysInMonth;d++){const k=formatDateKey(S.viewYear,S.viewMonth,d);if(logs[k]&&logs[k][i])done++;}});
+  const dim=getDaysInMonth(S.viewYear,S.viewMonth);
+  let done=0,total=habits.length*dim;
+  habits.forEach((h,i)=>{for(let d=1;d<=dim;d++){const k=formatDateKey(S.viewYear,S.viewMonth,d);if(logs[k]&&logs[k][i])done++;}});
   const pct=total>0?done/total:0;
   const ctx=canvas.getContext('2d');
-  ctx.clearRect(0,0,60,60);
-  ctx.beginPath();ctx.arc(30,30,22,0,Math.PI*2);ctx.strokeStyle='#e8ecf0';ctx.lineWidth=8;ctx.stroke();
-  if(pct>0){ctx.beginPath();ctx.arc(30,30,22,-Math.PI/2,-Math.PI/2+Math.PI*2*pct);ctx.strokeStyle=u.color||'#3498db';ctx.lineWidth=8;ctx.lineCap='round';ctx.stroke();}
-  ctx.fillStyle='#1e3a5f';ctx.font='bold 11px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
-  ctx.fillText(Math.round(pct*100)+'%',30,30);
+  ctx.clearRect(0,0,56,56);
+  ctx.beginPath();ctx.arc(28,28,20,0,Math.PI*2);ctx.strokeStyle='#e8ecf0';ctx.lineWidth=7;ctx.stroke();
+  if(pct>0){ctx.beginPath();ctx.arc(28,28,20,-Math.PI/2,-Math.PI/2+Math.PI*2*pct);ctx.strokeStyle=u.color||'#3498db';ctx.lineWidth=7;ctx.lineCap='round';ctx.stroke();}
+  ctx.fillStyle='#1e3a5f';ctx.font='bold 10px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.fillText(Math.round(pct*100)+'%',28,28);
 }
-
-/* ===== ACTIONS ===== */
 function sw(t){S.tab=t;S.error='';render();}
-
 function doLogin(){
   const u=getUserData(S.loginEmail);
   if(!u){S.error='This email is not registered.';render();return;}
@@ -742,7 +466,6 @@ function doLogin(){
   logLogin(u.name,u.email);
   setSession(S.loginEmail);S.user=u;S.view='dashboard';S.viewMonth=CUR_MONTH;S.viewYear=CUR_YEAR;S.error='';render();
 }
-
 function doRegister(){
   if(!S.regName.trim()){S.error='Name is required.';render();return;}
   if(!S.regEmail.includes('@')){S.error='Please enter a valid email.';render();return;}
@@ -755,24 +478,19 @@ function doRegister(){
   logLogin(nu.name,nu.email);
   setSession(S.regEmail);S.user=nu;S.view='dashboard';S.viewMonth=CUR_MONTH;S.viewYear=CUR_YEAR;S.error='';render();
 }
-
 function doLogout(){clearSession();S.user=null;S.view='login';S.loginEmail='';S.loginPass='';render();}
-
 function tog(hi,day){
-  hi=parseInt(hi,10);
-  day=parseInt(day,10);
+  hi=parseInt(hi,10);day=parseInt(day,10);
   const k=formatDateKey(S.viewYear,S.viewMonth,day);
   if(!S.user.logs[k])S.user.logs[k]={};
   S.user.logs[k][hi]=!S.user.logs[k][hi];
   saveUserData(S.user.email,S.user);render();
 }
-
 function delHabit(i){
-  if(!confirm('Are you sure you want to delete this habit?'))return;
+  if(!confirm('Delete this habit?'))return;
   S.user.habits.splice(i,1);
   saveUserData(S.user.email,S.user);render();
 }
-
 function openModal(){S.showModal=true;S.addHabitName='';render();}
 function closeModal(){S.showModal=false;render();}
 function addHabit(){
@@ -782,21 +500,13 @@ function addHabit(){
   saveUserData(S.user.email,S.user);S.showModal=false;render();
 }
 function adminLogin(){
-  if(S.adminPass===ADMIN_PASS){
-    S.adminAuth=true;
-    S.adminError='';
-    S.adminPass=''; 
-    render();
-  } else {
-    S.adminError='Incorrect password.';
-    render();
-  }
+  if(S.adminPass===ADMIN_PASS){S.adminAuth=true;S.adminError='';S.adminPass='';render();}
+  else{S.adminError='Incorrect password.';render();}
 }
 function adminDelUser(email){
-  if(!confirm(`Are you sure you want to delete ${email}?`))return;
+  if(!confirm(`Delete ${email}?`))return;
   const db=getDB();delete db.users[email];saveDB(db);render();
 }
-
 init();
 </script>
 </body>
